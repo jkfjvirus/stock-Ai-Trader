@@ -34,6 +34,21 @@ class Settings(BaseSettings):
     SIGNAL_TTL_SECONDS: int = 180
     MAX_SLIPPAGE_PCT: float = 3.0
 
+    # Active Providers (추후 'kiwoom', 'openai' 등으로 확장)
+    ACTIVE_BROKER: str = "kis"
+    AI_PROVIDER: str = "gemini"
+
+    # Korea Investment & Securities (KIS) OpenAPI
+    KIS_IS_PAPER: bool = True
+    KIS_APP_KEY: str = ""
+    KIS_APP_SECRET: str = ""
+    KIS_ACCOUNT_NO: str = ""
+
+    # AI & Push Notification
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-2.5-flash"
+    FIREBASE_CREDENTIALS_PATH: str = ""
+
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
