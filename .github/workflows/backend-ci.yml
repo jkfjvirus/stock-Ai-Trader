@@ -15,23 +15,23 @@ jobs:
       run:
         working-directory: ./backend
 
-      steps:
-        - name: Checkout repository
-          uses: actions/checkout@v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-        - name: Set up Python 3.12
-          uses: actions/setup-python@v5
-          with:
-            python-version: '3.12'
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-        - name: Install dependencies & Lint
-          run: |
-            pip install --upgrade pip
-            pip install -e ".[dev]"
-            ruff check app/
+      - name: Install dependencies & Lint
+        run: |
+          pip install --upgrade pip
+          pip install -e ".[dev]"
+          ruff check app/
 
-        - name: Run unit tests
-          run: pytest
+      - name: Run unit tests
+        run: pytest
 
-        - name: Verify Docker image build
-          run: docker build -t stock-ai-backend:latest .
+      - name: Verify Docker image build
+        run: docker build -t stock-ai-backend:latest .
